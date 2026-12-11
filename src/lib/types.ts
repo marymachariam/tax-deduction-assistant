@@ -14,3 +14,18 @@ export type FieldError = {
   field: FieldName;
   message: string;
 };
+
+export type BreakdownLine = {
+  label: string;
+  entered: number;
+  counted: number;
+};
+
+export type CalculationResult = {
+  breakdown: BreakdownLine[];
+  medicalFloor: number;
+  itemizedTotal: number;
+  standardDeduction: number;
+  recommendation: "standard" | "itemized";
+  difference: number;
+};
