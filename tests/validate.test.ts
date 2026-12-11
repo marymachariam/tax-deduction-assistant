@@ -99,7 +99,10 @@ describe("validateInputs", () => {
     expect(validateInputs({ ...SAMPLE, charity: "-5" })).toEqual({
       ok: false,
       errors: [
-        { field: "charity", message: "Charitable donations can't be negative." },
+        {
+          field: "charity",
+          message: "Charitable donations can't be negative.",
+        },
       ],
     });
   });
@@ -144,7 +147,10 @@ describe("validateInputs", () => {
           field: "mortgageInterest",
           message: "Mortgage interest must be a number, like 5000 or 5,000.50.",
         },
-        { field: "charity", message: "Charitable donations can't be negative." },
+        {
+          field: "charity",
+          message: "Charitable donations can't be negative.",
+        },
       ],
     });
   });
