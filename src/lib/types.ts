@@ -29,3 +29,10 @@ export type CalculationResult = {
   recommendation: "standard" | "itemized";
   difference: number;
 };
+
+export type Explanation = {
+  headline: string;
+  details: string[];
+  notes: string[];
+  disclaimer: string;
+};
