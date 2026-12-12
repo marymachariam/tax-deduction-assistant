@@ -1,3 +1,4 @@
+import { NumbersCard } from "@/components/NumbersCard";
 import { RULES } from "@/lib/rules";
 
 function CheckIcon() {
@@ -102,18 +103,7 @@ export default function Home() {
         className="mx-auto -mt-14 flex w-full max-w-5xl flex-1 flex-col px-6 pb-12"
       >
         <div className="grid flex-1 gap-6 lg:grid-cols-2">
-          <section
-            aria-labelledby="form-heading"
-            className="rounded-2xl bg-surface p-6 shadow-lg ring-1 ring-line sm:p-8"
-          >
-            <h2
-              id="form-heading"
-              className="font-heading text-2xl font-semibold"
-            >
-              Your numbers
-            </h2>
-            <p className="mt-2 text-muted">The form goes here.</p>
-          </section>
+          <NumbersCard />
 
           <section
             aria-labelledby="result-heading"
