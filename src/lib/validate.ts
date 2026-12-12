@@ -15,7 +15,7 @@ export type ValidationResult =
 
 const AMOUNT_PATTERN = /^-?\d+(\.\d{1,2})?$/;
 
-const FIELDS: readonly {
+export const FIELDS: readonly {
   name: FieldName;
   label: string;
   required: boolean;
