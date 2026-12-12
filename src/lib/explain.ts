@@ -1,7 +1,6 @@
 import { RULES } from "./rules";
 import type { CalculationResult, Explanation } from "./types";
 
-/** Whole dollars when there are no cents ($9,500), two decimals otherwise. */
 function money(dollars: number): string {
   const hasCents = Math.round(dollars * 100) % 100 !== 0;
   return new Intl.NumberFormat("en-US", {
@@ -31,12 +30,10 @@ function headline(result: CalculationResult): string {
   return `Take the standard deduction. It is ${money(difference)} more than itemizing.`;
 }
 
-/** Builds the plain-language reasoning from a calculation result. */
 export function explain(
   result: CalculationResult,
   notes: string[],
 ): Explanation {
-  // The breakdown order is fixed by calculate(): see its tests.
   const [mortgage, taxes, charity, medical] = result.breakdown;
 
   const taxesLine =

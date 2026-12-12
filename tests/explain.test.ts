@@ -12,7 +12,6 @@ const ZERO: ValidInputs = {
   medical: 0,
 };
 
-/** Builds inputs from zeros, so each test shows only what matters to it. */
 function inputs(overrides: Partial<ValidInputs>): ValidInputs {
   return { ...ZERO, ...overrides };
 }

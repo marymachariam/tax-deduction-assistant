@@ -161,7 +161,6 @@ describe("calculate: money handling", () => {
   });
 
   it("rounds a half-cent medical floor to the nearest cent", () => {
-    // 7.5% of $95,001 is $7,125.075.
     const result = calculate(inputs({ agi: 95_001 }));
 
     expect(result.medicalFloor).toBe(7_125.08);

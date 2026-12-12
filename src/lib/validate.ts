@@ -1,6 +1,5 @@
 import type { FieldError, FieldName, RawInputs, ValidInputs } from "./types";
 
-/** Largest amount accepted in any field. Guards against typos like an extra zero. */
 export const MAX_AMOUNT = 100_000_000;
 
 type InvalidReason = "not-a-number" | "negative" | "too-large";
