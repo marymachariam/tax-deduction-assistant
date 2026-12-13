@@ -1,7 +1,7 @@
 import { RULES } from "./rules";
 import type { CalculationResult, Explanation } from "./types";
 
-function money(dollars: number): string {
+export function money(dollars: number): string {
   const hasCents = Math.round(dollars * 100) % 100 !== 0;
   return new Intl.NumberFormat("en-US", {
     style: "currency",
