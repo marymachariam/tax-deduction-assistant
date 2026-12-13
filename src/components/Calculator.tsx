@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { assess } from "@/lib/assess";
 import type { Assessment } from "@/lib/assess";
-import { EMPTY_INPUTS } from "@/lib/sample";
+import { EMPTY_INPUTS, SAMPLE_INPUTS } from "@/lib/sample";
 import type { RawInputs } from "@/lib/types";
 import { NumbersCard } from "./NumbersCard";
 import { ResultCard } from "./ResultCard";
@@ -13,6 +13,7 @@ export function Calculator() {
   const {
     register,
     handleSubmit,
+    reset,
     setError,
     setFocus,
     clearErrors,
@@ -36,12 +37,18 @@ export function Calculator() {
     setFocus(outcome.errors[0].field);
   }
 
+  function loadSample() {
+    reset(SAMPLE_INPUTS);
+    setAssessment(null);
+  }
+
   return (
     <div className="grid flex-1 gap-6 lg:grid-cols-2">
       <NumbersCard
         register={register}
         errors={errors}
         onSubmit={handleSubmit(onSubmit)}
+        onLoadSample={loadSample}
       />
       <ResultCard assessment={assessment} />
     </div>

@@ -71,9 +71,16 @@ type NumbersCardProps = {
   register: UseFormRegister<RawInputs>;
   errors: FieldErrors<RawInputs>;
   onSubmit: FormEventHandler<HTMLFormElement>;
+  onLoadSample: () => void;
 };
 
-export function NumbersCard({ register, errors, onSubmit }: NumbersCardProps) {
+/** The six input boxes, the Compare button and the sample button. */
+export function NumbersCard({
+  register,
+  errors,
+  onSubmit,
+  onLoadSample,
+}: NumbersCardProps) {
   const [income, ...expenses] = FIELDS;
 
   return (
@@ -112,24 +119,33 @@ export function NumbersCard({ register, errors, onSubmit }: NumbersCardProps) {
           </div>
         </fieldset>
 
-        <button
-          type="submit"
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 font-heading font-semibold text-primary transition hover:brightness-95"
-        >
-          Compare deductions
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 20 20"
-            className="size-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <button
+            type="submit"
+            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 font-heading font-semibold text-primary transition hover:brightness-95"
           >
-            <path d="M4 10h12M11 5l5 5-5 5" />
-          </svg>
-        </button>
+            Compare deductions
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              className="size-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 10h12M11 5l5 5-5 5" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={onLoadSample}
+            className="rounded-xl border border-field px-5 py-3 font-semibold text-primary transition hover:bg-canvas"
+          >
+            Load sample numbers
+          </button>
+        </div>
       </form>
     </section>
   );
